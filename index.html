@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Move — Saliohjelma</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect rx=%2220%22 width=%22100%22 height=%22100%22 fill=%22%2317171a%22/><text x=%2250%22 y=%2268%22 text-anchor=%22middle%22 font-size=%2256%22 font-family=%22Arial%22 fill=%22white%22>M</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Move etusivu">
+        <span class="brand-mark">M</span><span>MOVE</span>
+      </a>
+      <nav class="nav" aria-label="Päävalikko">
+        <button class="nav-item active" type="button"><span class="nav-icon">⌂</span><span>Tänään</span></button>
+        <button class="nav-item" type="button"><span class="nav-icon">▦</span><span>Ohjelma</span></button>
+        <button class="nav-item" type="button"><span class="nav-icon">↗</span><span>Edistyminen</span></button>
+      </nav>
+      <div class="profile">
+        <div class="avatar">S</div>
+        <div><strong>Sanni</strong><small>Liikkuja</small></div>
+        <button class="more" type="button" aria-label="Lisää">•••</button>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <button class="menu-button" type="button" aria-label="Avaa valikko">☰</button>
+        <div class="date-pill">Tänään <span>11.12.</span></div>
+        <button class="streak" type="button" aria-label="Harjoitusputki"><span>🔥</span><strong>4</strong></button>
+      </header>
+
+      <section class="hero">
+        <img src="assets/hero.png" alt="Henkilö salilla">
+        <div class="hero-overlay"></div>
+        <div class="hero-copy">
+          <span class="eyebrow">ALARAJAOHJELMA · VIIKKO 3</span>
+          <h1>Alaraajaharkka</h1>
+          <p>5 liikettä · noin 35 minuuttia</p>
+        </div>
+        <button class="play-button" id="startWorkout" type="button" aria-label="Aloita harjoitus"><span>▶</span></button>
+      </section>
+
+      <section class="content">
+        <div class="section-heading">
+          <div><span class="section-kicker">HARJOITUS</span><h2>Tänään liikkuu</h2></div>
+          <div class="progress-ring" aria-label="Edistyminen">
+            <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18"></circle><circle class="ring-value" cx="22" cy="22" r="18"></circle></svg>
+            <span id="progressText">0/5</span>
+          </div>
+        </div>
+        <div class="exercise-list" id="exerciseList"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="workout-modal" id="workoutModal" aria-hidden="true">
+    <div class="modal-panel">
+      <button class="close-modal" id="closeModal" type="button" aria-label="Sulje">×</button>
+      <span class="section-kicker">HARJOITUS PÄÄLLÄ</span>
+      <h2 id="modalTitle">Pakaran nostot</h2>
+      <div class="modal-image"><img id="modalImage" src="assets/glute.png" alt=""></div>
+      <div class="set-track" id="setTrack"></div>
+      <div class="modal-actions">
+        <button class="secondary-button" id="prevExercise" type="button">Edellinen</button>
+        <button class="primary-button" id="completeSet" type="button">Merkitse sarja</button>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
